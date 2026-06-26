@@ -1,0 +1,33 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model HealthForm {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+
+  // Personal
+  firstName   String
+  lastName    String
+  idNumber    String
+  birthDate   String
+  phone       String
+  email       String
+  address     String
+  occupation  String
+  employer    String   @default("")
+  gender      String
+
+  // JSON arrays for questions
+  generalAnswers Json   // [{ question, answer, detail }]
+  medicalAnswers Json   // [{ question, answer, detail }]
+
+  status      String   @default("completed")
+}

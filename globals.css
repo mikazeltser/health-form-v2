@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-900: #0f1f45;
+  --navy-800: #162d58;
+  --navy-700: #1e3a6e;
+  --gold-500: #e8b420;
+  --gold-400: #f4c542;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: 'Heebo', Arial, sans-serif;
+  background-color: #f0f2f7;
+  direction: rtl;
+  color: #1a1a2e;
+}
+
+input, select, textarea {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Heebo', Arial, sans-serif;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #b0b8cc;
+  text-align: right;
+}
+
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: #d1d9e8;
+  margin-top: -20px;
+  position: relative;
+  z-index: 0;
+}
+
+.step-connector.done {
+  background: var(--navy-900);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
